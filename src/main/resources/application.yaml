@@ -25,7 +25,8 @@ spring:
             - id: usuario-service # Identifica a regra de roteamento para o serviço de usuários.
               uri: lb://USUARIO-SERVICE # Encaminha a chamada via balanceador de carga pelo Eureka.
               predicates:
-                - Path=/api/usuarios/** # Filtra e redireciona todas as URLs iniciadas com /api/usuarios/.
+                - Path=/api/usuarios/**,/api/auth/** # Redireciona rotas de usuários e de login para o mesmo serviço.
+
 
 management:
   endpoints:
