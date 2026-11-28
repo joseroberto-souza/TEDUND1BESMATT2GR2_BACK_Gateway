@@ -22,13 +22,15 @@ spring:
                 allowedHeaders: "*" # Permite qualquer cabeçalho HTTP nas requisições.
                 allowCredentials: true # Autoriza o envio de cookies e tokens de autenticação.
           routes:
-            - id: usuario-service # Identifica a regra de roteamento para o serviço de usuários.
-              uri: lb://USUARIO-SERVICE # Encaminha a chamada via balanceador de carga pelo Eureka.
+            - id: usuario-service
+              uri: lb://USUARIO-SERVICE
               predicates:
-                - Path=/api/usuarios/**,/api/auth/** # Redireciona rotas de usuários e de login para o mesmo serviço.
-
-
-management:
+                - Path=/api/usuarios/**,/api/auth/**
+            - id: estrutura-academica-service
+              uri: lb://ESTRUTURA-ACADEMICA-SERVICE
+              predicates:
+                - Path=/api/centros-academicos/**,/api/ies/**
+          management:
   endpoints:
     web:
       exposure:
