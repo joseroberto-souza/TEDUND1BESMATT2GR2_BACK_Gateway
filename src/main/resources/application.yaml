@@ -22,15 +22,28 @@ spring:
                 allowedHeaders: "*" # Permite qualquer cabeçalho HTTP nas requisições.
                 allowCredentials: true # Autoriza o envio de cookies e tokens de autenticação.
           routes:
-            - id: usuario-service
-              uri: lb://USUARIO-SERVICE
+            - id: usuario-service # Identifica a regra de roteamento para o serviço de usuários.
+              uri: lb://USUARIO-SERVICE # Encaminha a chamada via balanceador de carga pelo Eureka.
               predicates:
-                - Path=/api/usuarios/**,/api/auth/**
-            - id: estrutura-academica-service
-              uri: lb://ESTRUTURA-ACADEMICA-SERVICE
+                - Path=/api/usuarios/**,/api/auth/** # Redireciona rotas de usuários e de login para o serviço de usuários.
+            - id: estrutura-academica-service # Identifica a regra de roteamento para o serviço de estrutura acadêmica.
+              uri: lb://ESTRUTURA-ACADEMICA-SERVICE # Encaminha a chamada via balanceador de carga pelo Eureka.
               predicates:
-                - Path=/api/centros-academicos/**,/api/ies/**
-          management:
+                - Path=/api/centros-academicos/**,/api/ies/** # Redireciona rotas de centros acadêmicos e IES.
+            - id: curso-service # Identifica a regra de roteamento para o serviço de cursos.
+              uri: lb://CURSO-SERVICE # Encaminha a chamada via balanceador de carga pelo Eureka.
+              predicates:
+                - Path=/api/cursos/** # Redireciona rotas de cursos para o serviço de cursos.
+            - id: espaco-service # Identifica a regra de roteamento para o serviço de espaços acadêmicos.
+              uri: lb://COM.MS-ESPACOS # Encaminha a chamada via balanceador de carga pelo Eureka.
+              predicates:
+                - Path=/api/espacos-academicos/** # Redireciona rotas de espaços acadêmicos.
+            - id: laboratorio-software-service # Identifica a regra de roteamento para o serviço de laboratórios e softwares.
+              uri: lb://COM.MS-LABORATORIOS-SOFTWARES # Encaminha a chamada via balanceador de carga pelo Eureka.
+              predicates:
+                - Path=/api/laboratorios/**,/api/softwares/** # Redireciona rotas de laboratórios e softwares.
+
+management:
   endpoints:
     web:
       exposure:
